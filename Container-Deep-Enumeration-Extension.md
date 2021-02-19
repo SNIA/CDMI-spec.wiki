@@ -1,0 +1,1 @@
+Discussion related to https://github.com/SNIA/CDMI-spec/issues/265.
