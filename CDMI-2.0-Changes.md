@@ -1,4 +1,6 @@
-### Changes to the specification (1.1.1 to 2.0)
+## Changes to the specification (1.1.1 to 2.0)
+
+### Specification Changes
 
 * No longer rely on X-CDMI-SPECIFICATION-VERSION header, as per IETF guidelines
 * Support for PATCH HTTP verb, in addition of PUT, for resource updates
@@ -7,6 +9,8 @@
 * Exports section re-written
 * Updated versioning examples
 * Removed audit and logging clauses (due to no vendor implementations)
+
+### Incorporated Extensions
 
 * Encrypted Object extension
 * Delegated Access Control extension
