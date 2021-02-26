@@ -1,0 +1,18 @@
+### Changes to the specification (1.1.1 to 2.0)
+
+* No longer rely on X-CDMI-SPECIFICATION-VERSION header, as per IETF guidelines
+* Support for PATCH HTTP verb, in addition of PUT, for resource updates
+* Use /cdmi/v2.0.0/ root URI in examples
+* New format for query parameters in URIs
+* Exports section re-written
+* Updated versioning examples
+* Removed audit and logging clauses (due to no vendor implementations)
+
+* Encrypted Object extension
+* Delegated Access Control extension
+* JSON Transfer Encoding extension
+* Summary metadata for bandwidth (Annex A)
+* Expiring access control entries (Annex A)
+* Group storage system metadata (Annex A)
+* Header ­based metadata (Annex A)
+* Immediate query (Annex A)
