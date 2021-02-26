@@ -9,6 +9,10 @@
 * Exports section re-written
 * Updated versioning examples
 * Removed audit and logging clauses (due to no vendor implementations)
+* Bibliography section re-written
+* Update RFC references
+* HTTPS instead of HTTP in examples
+* Updated references to CIFS to SMB
 
 ### Incorporated Extensions
 
