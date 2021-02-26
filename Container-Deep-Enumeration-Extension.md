@@ -55,7 +55,7 @@ We should do a survey of what other cloud storage interfaces have done, and comp
 
 Gary will put some notes together on this, and put them up on github in the wiki page: https://github.com/SNIA/CDMI-spec/wiki/Container-Deep-Enumeration-Extension.
 
-Discussion about concerns of "on-off" use cases. What about the next one?
+Discussion about concerns of "one-off" use cases. What about the next one?
 * This is why we didn't implement this specific approach the last time. Rather, we requested they use query for this feature.
 
 
