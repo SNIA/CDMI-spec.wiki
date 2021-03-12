@@ -45,7 +45,7 @@ This approach requires several changes to the CDMI specification:
 3. A CDMI server has to handle both a children=<range> and/or children=<field list>
 4. A CDMI server has to validate the provided children field list
 5. A CDMI server has to return an array including the requested fields, in the order specified, for each child returned in the children field in the response body
-6. A CDMI server has to return "null" if a requested field is not found for a given child
+6. A CDMI server has to return null if a requested field is not found for a given child
 7. A CDMI server has to handle fields within JSON objects, specifically metadata - We need to specify the syntax for this, and if this results in new reserved characters for field names (which SNIA defines).
 
 2021-02-26 TWG Discussion
@@ -115,3 +115,23 @@ CDMI already provides a formal hierarchy, so the delimiter and prefix are not re
 
 We have two choices regarding returning metadata: Return everything, or allow the user to specify what is returned.
 
+2021-03-12 TWG Discussion
+-------------------------
+
+Possible directions:
+
+1. Leave spec as-is, direct people to use query for this purpose
+2. We can write a whitepaper talking about how to use query for this purpose
+3. We can include the whitepaper content into the spec as an example for query
+4. We can write an extension to enhance container listing (easier to implement than query)
+
+Next steps:
+
+Straw poll: Continue with option #4
+
+We are now at the point where we can start writing an extension. Scope will be:
+
+* Specifying fields to be returned (see use cases at top of document)
+* Recursive listing (approach TBD)
+
+Ready to start work on the extension.
