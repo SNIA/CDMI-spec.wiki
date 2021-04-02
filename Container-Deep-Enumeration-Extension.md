@@ -42,7 +42,7 @@ This approach requires several changes to the CDMI specification:
 
 1. A CDMI server has to support capabilities for extended container listing
 2. A CDMI server has to detect the difference between a range and an array of requested field names in the children query parameter
-3. A CDMI server has to handle both a children=<range> and/or children=<field list>
+3. A CDMI server has to handle both a `children=<range>` and/or `children=<field list>`
 4. A CDMI server has to validate the provided children field list
 5. A CDMI server has to return an array including the requested fields, in the order specified, for each child returned in the children field in the response body
 6. A CDMI server has to return null if a requested field is not found for a given child
@@ -132,6 +132,8 @@ Straw poll: Continue with option #4
 We are now at the point where we can start writing an extension. Scope will be:
 
 * Specifying fields to be returned (see use cases at top of document)
-* Recursive listing (approach TBD)
+* Recursive listing
 
-Ready to start work on the extension.
+Extension has been drafted and is now ready for review.
+
+https://github.com/SNIA/CDMI-spec/tree/master/cdmi_extensions/extended_child_listing
