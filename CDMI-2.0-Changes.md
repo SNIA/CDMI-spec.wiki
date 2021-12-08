@@ -12,15 +12,19 @@
 * Bibliography section re-written
 * Update RFC references
 * HTTPS instead of HTTP in examples
-* Updated references to CIFS to SMB
+* Updated references from CIFS to SMB
+* Document formatting cleanup
 
-### Incorporated Extensions
+### Incorporated Extensions into Specification
 
 * Encrypted Object extension
 * Delegated Access Control extension
 * JSON Transfer Encoding extension
-* Summary metadata for bandwidth (Annex A)
-* Expiring access control entries (Annex A)
-* Group storage system metadata (Annex A)
-* Header ­based metadata (Annex A)
-* Immediate query (Annex A)
+
+### Incorporated Extensions into Annex A
+
+* Summary metadata for bandwidth
+* Expiring access control entries
+* Group storage system metadata
+* Header ­based metadata
+* Immediate query
