@@ -67,7 +67,7 @@ Metadata name	Type	Definition
 cdmi_validation_schema_provided	JSON array of JSON strings	For schemas specified in cdmi_validation_schema, contains the JSON path to the validation schema.
 
 For schemas specified in a validator object, contains the URI to the validator data object where the validation schema is specified.
-cdmi_validation_provided	JSON array of JSON strings	Contains an indication of the validation result for each validation schema that is applied against the object.
+cdmi_validation_result_provided	JSON array of JSON strings	Contains an indication of the validation result for each validation schema that is applied against the object.
 
 Supported values are “passed”, “failed”, “skipped”, and “unsupported”.
 
@@ -76,9 +76,9 @@ Supported values are “passed”, “failed”, “skipped”, and “unsupport
 
 Clause 2
 
-Validators
+## Validators
 
-2.1 Validator Management
+### 2.1 Validator Management
 
 A cloud storage system may optionally implement object validation functionality. Validator implementation is indicated by the presence of the cloud storage system-wide capabilities for validators, and requires support for CDMI data objects.
 
@@ -88,11 +88,12 @@ Validators may be stored in container objects or may exist as standalone data ob
 
 Cloud storage systems should consider implementing support for validator data objects when the system supports the following types of client-controlled activities:
 
-•	Data format consistency: If the user requires CDMI objects to conform to a given schema in order to ensure data consistency, the user may define a validator to prevent non-conformant objects. For example, this allows the user to specify that created data objects shall have a value that validates against a given schema.
-•	Metadata presence and values: If the user requires CDMI objects’ metadata to conform to a given schema in order to specify metadata constraints, the user may define a validator to prevent non-conformant objects. For example, this allows the user to specify that created data objects shall have a metadata value greater than one for the cdmi_data_redundency data system metadata.
-•	Limiting object types: If a user requires the limitation of what types of objects can be created, the user may define a validator to prevent the creation of non-conformant objects. For example, this allows the user to specify that created data objects shall have a mimetype that validates against a given schema.
-•	Limiting use of CDMI features: If a user requires the limitation of which CDMI creation and modification features are to be exposed, the user may define a validator to prevent the specification of non-desired CDMI features. For example, this allows the user to specify that created data objects cannot specify deserialization sources.
-2.2 Validator Creation
+* Data format consistency: If the user requires CDMI objects to conform to a given schema in order to ensure data consistency, the user may define a validator to prevent non-conformant objects. For example, this allows the user to specify that created data objects shall have a value that validates against a given schema.
+* Metadata presence and values: If the user requires CDMI objects’ metadata to conform to a given schema in order to specify metadata constraints, the user may define a validator to prevent non-conformant objects. For example, this allows the user to specify that created data objects shall have a metadata value greater than one for the cdmi_data_redundency data system metadata.
+* Limiting object types: If a user requires the limitation of what types of objects can be created, the user may define a validator to prevent the creation of non-conformant objects. For example, this allows the user to specify that created data objects shall have a mimetype that validates against a given schema.
+* Limiting use of CDMI features: If a user requires the limitation of which CDMI creation and modification features are to be exposed, the user may define a validator to prevent the specification of non-desired CDMI features. For example, this allows the user to specify that created data objects cannot specify deserialization sources.
+
+### 2.2 Validator Creation
 
 When a client wishes to create a validator data object, it may first check if the system is capable of providing validation functionality by checking for the presence of the cdmi_validator capability in the root container capabilities. If this capability is not present, creating a validator data object shall be successful, but no validation operations shall be performed.
 
@@ -100,10 +101,10 @@ Validators may be created by CDMI clients and CDMI server internal processes.
 
 Examples of validators created by CDMI clients and internal system processes may include:
 
-•	Validating supported data object media types
-•	Validating supported data object value contents
-•	Validating presence of and supported metadata values
-•	Validating CDMI options specified on create or update
+* Validating supported data object media types
+* Validating supported data object value contents
+* Validating presence of and supported metadata values
+* Validating CDMI options specified on create or update
 
 CDMI clients may create validators through a variety of methods:
 
@@ -113,7 +114,7 @@ A client may create a validator data object at a specific location by performing
 
 A client may view and access validators created by internal system processes through the validator container. To get a list of system-created validators, clients may list the children of the container.
 
-2.3 Validator Object Metadata
+### 2.3 Validator Object Metadata
 
 When a client creates a validator data object, the presence of the metadata item cdmi_validation_schema indicates that the data object represents a validator.
 
@@ -130,47 +131,117 @@ cdmi_validation_mark	JSON string	If true, indicates that validation failures sha
 cdmi_scope_specification
 	JSON string	The scope specification determines which objects are included in the query results. This scope specification is similar to a “WHERE” clause in SQL¬like languages. To query all objects, specify an empty JSON array. See Clause 19 for how to construct a scope specification. 	Optional
 
-2.3 Validator Object Value
+### 2.3 Validator Object Value
 
 A validator object that includes a cdmi_scope_specification shall not have a value.
 
 A validator object that does not include a cdmi_scope_specification shall have the specified cdmi_validation_schema applied against the object, including the value.
 
-
-
-
-
-2.4 Examples
+### 2.4 Examples
 
 EXAMPLE 1: A CDMI object that includes a validator:
 
-
-
-
-
-
+```
+{
+  "metadata": {
+    "cdmi_validation_schema" : "..."
+  }
+}
+```
 
 This validation schema will be evaluated against the object when it is created, and each time it is updated.
 
 Example 2: A CDMI object that acts as a validator against all matching objects:
 
-
-
-
-
-
-
-
-
-
+```
+{
+  "metadata": {
+    "cdmi_validation_schema" : "...",
+    "cdmi_scope_specification" : [
+      {
+        "parentURI" : "starts /sandbox/"
+      }
+    }
+  }
+}
+```
 
 This validation schema will be evaluated against all objects that match the scope specification.
 
+Example 3: A CDMI object that acts as a validator against all matching objects, and marks objects that don't validate successfully:
+
+```
+{
+  "metadata": {
+    "cdmi_validation_schema" : "...",
+    "cdmi_validation_mark" : "true",
+    "cdmi_scope_specification" : [
+      {
+        "parentURI" : "starts /sandbox/"
+      }
+    }
+  }
+}
+```
+
+This validation schema will be evaluated against all objects that match the scope specification, and will mark each object with an indication of the validation result, rather than allowing or denying validation results.
+
+Example of validation pass:
+
+```
+{
+  "objectType" : "application/cdmi­object",
+  "objectID" : "00007ED90010D891022876A8DE0BC0FD",
+  "objectName" : "myDataObject.txt",
+  "parentURI" : "/sandbox/",
+  "parentID" : "00007E7F00102E230ED82694DAA975D2",
+  "domainURI" : "/cdmi_domains/MyDomain/",
+  "capabilitiesURI" : "/cdmi_capabilities/dataobject/",
+  "completionStatus" : "Complete",
+  "mimetype" : "text/plain",
+  "metadata": {
+    "cdmi_size" : "37",
+    "cdmi_validation_schema_provided" : [
+      "/cdmi_objectid/00007E7F00102E230ED82694DAA975D2"
+    ],
+    "cdmi_validation_result_provided" : [
+      "passed"
+    ]
+  }
+}
+```
+
+Example of validation failure:
+
+```
+{
+  "objectType" : "application/cdmi­object",
+  "objectID" : "00007ED90010D891022876A8DE0BC0FD",
+  "objectName" : "myDataObject.txt",
+  "parentURI" : "/sandbox/",
+  "parentID" : "00007E7F00102E230ED82694DAA975D2",
+  "domainURI" : "/cdmi_domains/MyDomain/",
+  "capabilitiesURI" : "/cdmi_capabilities/dataobject/",
+  "completionStatus" : "Complete",
+  "mimetype" : "text/plain",
+  "metadata": {
+    "cdmi_size" : "37",
+    "cdmi_validation_schema_provided" : [
+      "/cdmi_objectid/00007E7F00102E230ED82694DAA975D2"
+    ],
+    "cdmi_validation_result_provided" : [
+      "failed"
+    ],
+    "cdmi_validation_result_details_provided" : [
+      "<schema standard-specific output>"
+    ]
+  }
+}
+```
 
 
 
-
-Open questions:
+## Open questions:
 
 Should you be able to specify separate creation and modification schemas?
 
@@ -186,3 +257,18 @@ See https://github.com/orgs/json-schema-org/discussions/198
 
 
 Do we need containers, where the contents of the container is based on a query scope? E.g. show me all jobs?
+
+
+Provide some guidance around the two ways of allowing validators to be created (mirroring what is currently done for queries)
+* Specify, via capabilities, a container where validators are allowed to be created.
+* Allow validators to be created inline in the namespace in any location.
+
+If you have an validator that matches against external objects (e.g. via path). If that path is deleted, the validator will not match against any objects.
+
+Queries have been implemented in-namespace.
+
+But most implementations of jobs are in a dedicated namespace. I would expect the same for validators and transforms.
+
+We should write some implementation guidance for special objects (query, jobs, validators, etc). We may want to provide some guidance for how to map these into jobs.
+
+Also should write about using CDMI queues as source points and sink points for streaming processing, e.g. Kafka, mqtt, etc. Those require exports.
