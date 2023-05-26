@@ -272,3 +272,8 @@ But most implementations of jobs are in a dedicated namespace. I would expect th
 We should write some implementation guidance for special objects (query, jobs, validators, etc). We may want to provide some guidance for how to map these into jobs.
 
 Also should write about using CDMI queues as source points and sink points for streaming processing, e.g. Kafka, mqtt, etc. Those require exports.
+
+
+Add note about using query queues to have a running list of all objects that fail validation. Provide example.
+
+E.g. Web form submit to container, validator checks form against schema, query queue finds all objects where validation fails, export on query queue to Kafka, Kafka endpoint sends e-mail telling submitter to fix their submission.
