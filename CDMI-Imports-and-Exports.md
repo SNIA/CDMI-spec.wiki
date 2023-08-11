@@ -30,3 +30,12 @@ Definition from Linux Kernel - https://docs.kernel.org/filesystems/overlayfs.htm
 > An overlay filesystem combines two filesystems - an 'upper' filesystem and a 'lower' filesystem. When a name exists in both filesystems, the object in the 'upper' filesystem is visible while the object in the 'lower' filesystem is either hidden or, in the case of directories, merged with the 'upper' object.
 
 
+# Specification status
+
+Clause "13.2 Container object export details" teaches a standardized way to specify export metadata for containers to be exported via CDMI, NFS, CIFS and WebDAV. This same approach is extensible to other protocols such as S3 (See #283). There have been plans to create something similar for data objects (e.g. exporting LUNs stored as files or objects).
+
+Clause "5.8 Object references" teaches a standardized way to specify that a CDMI container points to a different CDMI container. While this provides the ability for CDMI to represents soft links in a filesystem, it is insufficient to represent hard links and cross-protocol links that cannot be fully specified via a URI.
+
+# Proposed enhancements
+
+Add a new section to clause 13 describing imports.
