@@ -39,3 +39,16 @@ Clause "5.8 Object references" teaches a standardized way to specify that a CDMI
 # Proposed enhancements
 
 Add a new section to clause 13 describing imports.
+
+
+# Summary of presentation
+
+- Quick overview of CDMI
+- Discussion of namespaces
+- Demonstration of CDMI being used to view Linux system namespaces
+- Demonstration of CDMI being used to manage namespace imports
+- Demonstration of CDMI being used to manage namespace exports
+- Recap of value
+- Call for participation
+- Q&A
+
